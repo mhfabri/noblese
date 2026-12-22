@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Padaria Noblesse — tradição, café da manhã, confeitaria e almoço no bairro Suíssa, em Ribeirão Pires.">
+  <meta name="theme-color" content="#542b1d">
+  <title>Padaria Noblesse | Sabor que acolhe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coffee: #542b1d; --coffee-dark: #32180f; --cream: #fffaf2;
+      --paper: #f4eadb; --gold: #c68b43; --ink: #33251e; --muted: #796b61;
+      --white: #fff; --radius: 22px; --shadow: 0 18px 50px rgba(65, 35, 20, .12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1140px, calc(100% - 40px)); margin: auto; }
+    .topline { background: var(--coffee-dark); color: #f7e9d7; text-align: center; padding: 8px 16px; font-size: .82rem; letter-spacing: .04em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,250,242,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(84,43,29,.1); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--coffee); }
+    .brand-mark { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; background: var(--coffee); color: #f9e6c9; font-size: 1.35rem; }
+    .brand strong { display: block; font: 700 1.35rem "Playfair Display", serif; letter-spacing: .02em; line-height: 1.1; }
+    .brand small { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 13px 22px; background: var(--coffee); color: white; font-weight: 700; transition: .2s ease; border: 1px solid var(--coffee); }
+    .nav-cta:hover, .btn:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--coffee); font-size: 1.8rem; cursor: pointer; }
+    .hero { position: relative; min-height: 620px; display: flex; align-items: center; overflow: hidden; background: var(--coffee-dark); color: white; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(35,16,9,.88) 0%, rgba(35,16,9,.68) 47%, rgba(35,16,9,.12) 100%), url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2000&q=85") center/cover; }
+    .hero-content { position: relative; z-index: 1; width: min(680px, 100%); padding: 90px 0; }
+    .eyebrow { color: #e9bd7d; text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; font-weight: 700; margin-bottom: 18px; }
+    h1, h2, h3 { font-family: "Playfair Display", serif; line-height: 1.12; }
+    h1 { font-size: clamp(3rem, 7vw, 5.7rem); max-width: 700px; margin-bottom: 22px; }
+    .hero p { max-width: 520px; color: #f1e6dc; font-size: 1.08rem; margin-bottom: 30px; }
+    .btn-light { background: #f5dfbd; border-color: #f5dfbd; color: var(--coffee-dark); }
+    .btn-light:hover { background: white; border-color: white; }
+    .hero-note { margin-top: 25px; color: #f4d9b7; font-size: .88rem; }
+    .section { padding: 96px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 48px; text-align: center; }
+    .section-head .eyebrow { color: var(--gold); }
+    h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--coffee); margin-bottom: 16px; }
+    .section-head p, .muted { color: var(--muted); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .intro-photo { min-height: 450px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85") center/cover; }
+    .intro-copy h2 { margin-bottom: 22px; }
+    .intro-copy p { color: var(--muted); margin-bottom: 16px; }
+    .since { display: inline-flex; align-items: center; gap: 12px; margin-top: 15px; padding: 13px 18px; border-radius: 14px; background: var(--paper); color: var(--coffee); font-weight: 700; }
+    .since span { font: 700 1.8rem "Playfair Display", serif; color: var(--gold); }
+    .menu-section { background: var(--paper); }
+    .specialties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .specialty { background: var(--cream); padding: 30px; border-radius: var(--radius); border: 1px solid rgba(84,43,29,.08); transition: .25s; }
+    .specialty:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .specialty-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: #f0dfc8; font-size: 1.65rem; margin-bottom: 20px; }
+    .specialty h3 { color: var(--coffee); font-size: 1.45rem; margin-bottom: 10px; }
+    .specialty p { color: var(--muted); font-size: .94rem; }
+    .menu-footnote { text-align: center; margin-top: 28px; color: var(--muted); font-size: .88rem; }
+    .experience { background: var(--coffee); color: white; }
+    .experience-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: center; }
+    .experience h2 { color: white; }
+    .experience p { color: #eadbd0; margin-bottom: 20px; }
+    .experience .eyebrow { color: #e9bd7d; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .feature { border: 1px solid rgba(255,255,255,.2); border-radius: 17px; padding: 20px; background: rgba(255,255,255,.06); }
+    .feature b { display: block; margin-bottom: 5px; color: #f5d5aa; }
+    .feature span { font-size: .9rem; color: #eadbd0; }
+    .rating { display: flex; align-items: center; gap: 13px; margin-top: 25px; }
+    .stars { color: #f1bd64; letter-spacing: 2px; font-size: 1.15rem; }
+    .rating strong { font-size: 1.4rem; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .visit-card { background: white; border-radius: var(--radius); padding: 34px; box-shadow: 0 10px 35px rgba(65,35,20,.07); }
+    .visit-card h3 { color: var(--coffee); font-size: 1.55rem; margin-bottom: 14px; }
+    .visit-card p { color: var(--muted); margin-bottom: 18px; }
+    .visit-card .btn { margin-top: 6px; }
+    .location-label { display: inline-block; padding: 6px 11px; border-radius: 99px; background: var(--paper); color: var(--coffee); font-size: .78rem; font-weight: 700; margin-bottom: 15px; }
+    footer { background: var(--coffee-dark); color: #f3e5d7; padding: 34px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer strong { font: 700 1.25rem "Playfair Display", serif; }
+    footer p { color: #cdbbad; font-size: .85rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 24px; background: var(--cream); flex-direction: column; align-items: stretch; gap: 18px; border-bottom: 1px solid rgba(84,43,29,.12); }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: 570px; }
+      .hero::before { background: linear-gradient(90deg, rgba(35,16,9,.9), rgba(35,16,9,.55)), url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85") center/cover; }
+      .intro-grid, .experience-grid, .visit-grid { grid-template-columns: 1fr; gap: 34px; }
+      .intro-photo { min-height: 330px; }
+      .specialties { grid-template-columns: 1fr 1fr; }
+      .section { padding: 72px 0; }
+    }
+    @media (max-width: 540px) {
+      .container { width: min(100% - 30px, 1140px); }
+      .topline { font-size: .72rem; }
+      .brand strong { font-size: 1.18rem; }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 75px 0; }
+      .hero p { font-size: 1rem; }
+      .specialties, .features { grid-template-columns: 1fr; }
+      .specialty, .visit-card { padding: 25px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">Padaria, confeitaria e café com aquele gostinho de tradição • Suíssa, Ribeirão Pires</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Padaria Noblesse - início">
+        <span class="brand-mark">♨</span>
+        <span><strong>Noblesse</strong><small>Padaria & Confeitaria</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#historia">Nossa história</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#visite" class="nav-cta">Como chegar ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Desde 28 de setembro de 2012</div>
+          <h1>O prazer de um dia bem servido.</h1>
+          <p>Do café da manhã ao almoço, dos pães fresquinhos aos doces especiais: um lugar para fazer uma pausa gostosa e aproveitar cada momento.</p>
+          <a class="btn btn-light" href="#especialidades">Conheça nossas delícias <span>→</span></a>
+          <div class="hero-note">Tradição e carinho em cada visita.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="historia">
+      <div class="container intro-grid">
+        <div class="intro-photo reveal" role="img" aria-label="Mesa com itens de padaria"></div>
+        <div class="intro-copy reveal">
+          <div class="eyebrow">Um pouco da nossa história</div>
+          <h2>Mais que uma padaria. Um lugar de encontros.</h2>
+          <p>Desde setembro de 2012, a Padaria Noblesse faz parte do dia a dia do bairro Suíssa, em Ribeirão Pires. Com uma proposta que reúne padaria, confeitaria e lanchonete, é aquele ponto de parada para começar a manhã, fazer uma pausa ou aproveitar uma boa refeição.</p>
+          <p>Um negócio comandado por mulheres, construído com dedicação e atenção aos momentos simples que tornam o cotidiano especial.</p>
+          <div class="since"><span>2012</span> Uma história feita todos os dias</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="especialidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Para todos os momentos</div>
+          <h2>Sabores que dão água na boca</h2>
+          <p>Clássicos da padaria e da confeitaria para acompanhar seu café, seu almoço ou aquele desejo por um docinho.</p>
+        </div>
+        <div class="specialties">
+          <article class="specialty reveal">
+            <div class="specialty-icon">🥖</div>
+            <h3>Pães & salgados</h3>
+            <p>Ciabatta, esfiha e opções saborosas para matar a fome em qualquer hora do dia.</p>
+          </article>
+          <article class="specialty reveal">
+            <div class="specialty-icon">🍰</div>
+            <h3>Confeitaria</h3>
+            <p>Delícias como mil-folhas e floresta negra para deixar qualquer pausa mais especial.</p>
+          </article>
+          <article class="specialty reveal">
+            <div class="specialty-icon">☕</div>
+            <h3>Café da manhã</h3>
+            <p>Comece o dia com uma boa combinação de café e clássicos de padaria.</p>
+          </article>
+          <article class="specialty reveal">
+            <div class="specialty-icon">🍽️</div>
+            <h3>Almoço diário</h3>
+            <p>Uma opção prática para fazer uma pausa e aproveitar uma refeição durante o dia.</p>
+          </article>
+          <article class="specialty reveal">
+            <div class="specialty-icon">🧀</div>
+            <h3>Frios & laticínios</h3>
+            <p>Variedade de produtos para completar sua mesa e suas compras do dia a dia.</p>
+          </article>
+          <article class="specialty reveal">
+            <div class="specialty-icon">🌭</div>
+            <h3>Clássicos saborosos</h3>
+            <p>Linguiça calabresa e outras opções para quem gosta de sabores marcantes.</p>
+          </article>
+        </div>
+        <p class="menu-footnote">Os itens e a disponibilidade podem variar ao longo do dia. Consulte diretamente no balcão.</p>
+      </div>
+    </section>
+
+    <section class="section experience" id="experiencia">
+      <div class="container experience-grid">
+        <div class="reveal">
+          <div class="eyebrow">Do seu jeito</div>
+          <h2>Praticidade para acompanhar sua rotina.</h2>
+          <p>Seja para sentar e aproveitar ou passar rapidinho para retirar seu pedido, a Noblesse reúne comodidades para facilitar o seu dia.</p>
+          <div class="rating"><span class="stars">★★★★★</span><strong>4,4/5</strong></div>
+          <p style="font-size:.86rem;margin-top:4px;">Média informada de 698 avaliações.</p>
+        </div>
+        <div class="features reveal">
+          <div class="feature"><b>♡ Consumo no local</b><span>Faça uma pausa e aproveite o ambiente.</span></div>
+          <div class="feature"><b>↗ Retirada</b><span>Praticidade para levar suas escolhas.</span></div>
+          <div class="feature"><b>▣ Recarga de celular</b><span>Recarga de créditos disponível no balcão.</span></div>
+          <div class="feature"><b>⚡ Recarga elétrica</b><span>Ponto de recarga para veículos elétricos listado no local.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visite">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Esperamos sua visita</div>
+          <h2>Venha conhecer a Noblesse</h2>
+          <p>Estamos no bairro Suíssa, em Ribeirão Pires. Passe para tomar um café, almoçar ou escolher algo gostoso para levar.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-card reveal">
+            <span class="location-label">📍 Onde estamos</span>
+            <h3>Suíssa — Ribeirão Pires</h3>
+            <p>Padaria Noblesse<br>Ribeirão Pires — São Paulo, Brasil</p>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Padaria+Noblesse+Suissa+Ribeirao+Pires+SP" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a>
+          </div>
+          <div class="visit-card reveal">
+            <span class="location-label">☕ Um convite</span>
+            <h3>Seu próximo café começa aqui.</h3>
+            <p>Reúna a família, encontre alguém especial ou simplesmente tire um momento para você. A Noblesse está pronta para fazer parte do seu dia.</p>
+            <a class="btn" href="#especialidades">Ver especialidades →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Padaria Noblesse</strong><p>Padaria & Confeitaria • Suíssa, Ribeirão Pires - SP</p></div>
+      <p>© <span id="year"></span> Padaria Noblesse. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
